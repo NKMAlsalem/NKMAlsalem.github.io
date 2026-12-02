@@ -25,7 +25,6 @@ const kinds: Record<string, { en: string; ar: string }> = {
   IRP: { en: "Plan", ar: "خطة" },
   BCP: { en: "Plan", ar: "خطة" },
   KPI: { en: "Dashboard", ar: "لوحة مؤشرات" },
-  HBK: { en: "Handbook", ar: "دليل" },
 };
 const kindOf = (doc: CaseDocument) => kinds[doc.id.split("-")[1]];
 
