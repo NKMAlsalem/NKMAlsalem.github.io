@@ -45,7 +45,7 @@ const en = {
   docs: {
     title: "Document register",
     count: (n: number) => `${n} documents · all versions kept`,
-    phases: { context: "1 · Context", identify: "2 · Identify", assess: "3 · Assess", treat: "4 · Treat", govern: "5 · Govern", operate: "6 · Operate" },
+    phases: { context: "1 · Context", identify: "2 · Identify", assess: "3 · Assess", treat: "4 · Treat", govern: "5 · Govern", operate: "6 · Operate", method: "Method" },
     view: "View",
     downloadPdf: "Download PDF",
     downloadXlsx: "Download workbook",
@@ -192,7 +192,7 @@ const ar: Copy = {
   docs: {
     title: "سجل الوثائق",
     count: (n: number) => `${n} وثيقة · كل الإصدارات محفوظة`,
-    phases: { context: "1 · السياق", identify: "2 · التحديد", assess: "3 · التقييم", treat: "4 · المعالجة", govern: "5 · الحوكمة", operate: "6 · التشغيل" },
+    phases: { context: "1 · السياق", identify: "2 · التحديد", assess: "3 · التقييم", treat: "4 · المعالجة", govern: "5 · الحوكمة", operate: "6 · التشغيل", method: "المنهجية" },
     view: "عرض",
     downloadPdf: "تنزيل PDF",
     downloadXlsx: "تنزيل الملف",
