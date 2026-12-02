@@ -1,4 +1,4 @@
-export type Phase = "context" | "identify" | "assess" | "treat" | "govern" | "operate" | "method";
+export type Phase = "context" | "identify" | "assess" | "treat" | "govern" | "operate";
 export type Lang = "en" | "ar";
 
 export interface DocumentVersion {
@@ -21,7 +21,7 @@ export interface CaseDocument {
   versions: DocumentVersion[];
 }
 
-export const phases: Phase[] = ["context", "identify", "assess", "treat", "govern", "operate", "method"];
+export const phases: Phase[] = ["context", "identify", "assess", "treat", "govern", "operate"];
 
 const first = { en: "First draft", ar: "المسودة الأولى" };
 const catastrophic = { en: "Top risk level renamed \"Catastrophic\"", ar: "تسمية أعلى مستوى للمخاطر «كارثي»" };
@@ -184,16 +184,6 @@ export const documents: CaseDocument[] = [
       { version: "0.3", date: "2026-11-10", note: { en: "New visual identity, classification and sharing markings", ar: "الهوية البصرية الجديدة، ووسوم التصنيف وإشارة المشاركة" } },
       { version: "0.1", date: "2026-11-05", note: { en: "First draft with six months of illustrative data", ar: "المسودة الأولى ببيانات توضيحية لستة أشهر" } },
     ],
-  },
-  {
-    id: "NAS-HBK-001", phase: "method",
-    title: { en: "GRC Methodology Handbook", ar: "دليل منهجيات الحوكمة والمخاطر والالتزام" },
-    versions: [
-      { version: "0.5", date: "2026-11-23", langs: ["ar"], note: { en: "Arabic: chapter 11, a briefing on the QIS scenario and its root causes", ar: "الفصل 11: إحاطة بسيناريو الشركة وأسبابه الجذرية" } },
-      { version: "0.4", date: "2026-11-23", langs: ["en"], note: { en: "Chapter 11: a briefing on the QIS scenario and its root causes", ar: "الإنجليزية: الفصل 11، إحاطة بسيناريو الشركة وأسبابه الجذرية" } },
-      { version: "0.4", date: "2026-11-22", langs: ["ar"], note: { en: "Arabic: NCNICC added to frameworks risks map to", ar: "إضافة ضوابط الهيئة لجهات القطاع الخاص إلى الأطر التي تُربط بها المخاطر" } },
-      { version: "0.3", date: "2026-11-22", langs: ["en"], note: { en: "NCNICC added to frameworks risks map to", ar: "الإنجليزية: إضافة ضوابط الهيئة لجهات القطاع الخاص" } },
-      { version: "0.3", date: "2026-11-11", langs: ["ar"], note: { en: "Arabic: Arabic-Indic numerals and NCA control-number order", ar: "اعتماد الأرقام الهندية وترتيب أرقام الضوابط المتبع لدى الهيئة" } },{ version: "0.2", date: "2026-11-10", note: { en: "New visual identity, classification and sharing markings", ar: "الهوية البصرية الجديدة، ووسوم التصنيف وإشارة المشاركة" } }, { version: "0.1", date: "2026-11-07", note: { en: "First draft: seven chapters written, three outlined", ar: "المسودة الأولى: سبعة فصول مكتوبة وثلاثة هياكل" } }],
   },
 ];
 
