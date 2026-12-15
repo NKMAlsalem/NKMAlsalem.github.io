@@ -8,13 +8,14 @@ import type { Lang } from "@/content/copy";
 import { useLanguage } from "./LanguageProvider";
 
 const PdfViewer = dynamic(() => import("./PdfViewer"), { ssr: false });
+const SheetViewer = dynamic(() => import("./SheetViewer"), { ssr: false });
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 interface Opened { doc: CaseDocument; version: DocumentVersion }
 
 const kinds: Record<string, { en: string; ar: string }> = {
   PRF: { en: "Profile", ar: "ملف تعريفي" },
-  AST: { en: "Inventory", ar: "سجل" },
+  AST: { en: "Register", ar: "سجل" },
   RMM: { en: "Methodology", ar: "منهجية" },
   RR: { en: "Register", ar: "سجل" },
   GAP: { en: "Assessment", ar: "تقييم" },
@@ -85,7 +86,7 @@ export function DocumentRegister() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="viewer-title"
-              className="grid h-[min(92vh,1100px)] w-[min(920px,100%)] grid-rows-[auto_1fr] overflow-hidden rounded-[14px] border border-line bg-surface shadow-[0_8px_24px_rgba(15,28,32,0.10)]"
+              className={`grid h-[min(92vh,1100px)] ${opened.doc.format === "xlsx" ? "w-[min(1400px,100%)]" : "w-[min(920px,100%)]"} grid-rows-[auto_1fr] overflow-hidden rounded-[14px] border border-line bg-surface shadow-[0_8px_24px_rgba(15,28,32,0.10)]`}
               initial={{ y: 24, scale: 0.98 }}
               animate={{ y: 0, scale: 1 }}
               exit={{ y: 24, scale: 0.98 }}
@@ -100,10 +101,20 @@ export function DocumentRegister() {
                   <strong id="viewer-title" className="truncate">{opened.doc.title[lang]}</strong>
                 </div>
                 <div className="flex gap-2">
-                  <a className="btn-sm no-underline" href={versionFile(opened.doc, opened.version, lang)} download>{t.docs.downloadPdf}</a>
+                  <a className="btn-sm no-underline" href={versionFile(opened.doc, opened.version, lang)} download>{opened.doc.format === "xlsx" ? t.docs.downloadXlsx : t.docs.downloadPdf}</a>
                   <button type="button" className="btn-sm solid" onClick={() => setOpened(null)}>{t.docs.close}</button>
                 </div>
               </div>
+              {opened.doc.format === "xlsx" ? (
+                <SheetViewer
+                  key={`${opened.doc.id}-${opened.version.version}-${lang}`}
+                  file={versionFile(opened.doc, opened.version, lang)}
+                  lang={lang}
+                  loadingText={t.docs.loading}
+                  errorText={t.docs.error}
+                  chartsNote={t.docs.sheetNote}
+                />
+              ) : (
               <PdfViewer
                 key={`${opened.doc.id}-${opened.version.version}-${lang}`}
                 file={versionFile(opened.doc, opened.version, lang)}
@@ -111,6 +122,7 @@ export function DocumentRegister() {
                 errorText={t.docs.error}
                 pageLabel={t.docs.page}
               />
+              )}
             </motion.div>
           </motion.div>
         )}
@@ -131,13 +143,12 @@ function formatDate(iso: string, lang: Lang) {
 function Actions({ doc, version, onOpen, small = false }: { doc: CaseDocument; version: DocumentVersion; onOpen: () => void; small?: boolean }) {
   const { t, lang } = useLanguage();
   const size = small ? "px-2.5 py-1 text-xs" : "";
-  if (doc.format === "xlsx") {
-    return <a className={`btn-sm no-underline ${size}`} href={versionFile(doc, version, lang)} download>{t.docs.downloadXlsx}</a>;
-  }
   return (
     <>
       <button type="button" className={`btn-sm ${small ? "" : "solid"} ${size}`} onClick={onOpen}>{t.docs.view}</button>
-      <a className={`btn-sm no-underline ${size}`} href={versionFile(doc, version, lang)} download>{t.docs.downloadPdf}</a>
+      <a className={`btn-sm no-underline ${size}`} href={versionFile(doc, version, lang)} download>
+        {doc.format === "xlsx" ? t.docs.downloadXlsx : t.docs.downloadPdf}
+      </a>
     </>
   );
 }
