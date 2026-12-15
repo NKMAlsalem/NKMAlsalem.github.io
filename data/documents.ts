@@ -31,6 +31,8 @@ export const documents: CaseDocument[] = [
     id: "QIS-PRF-001", phase: "context",
     title: { en: "Company Profile and Program Scope", ar: "ملف الشركة ونطاق البرنامج" },
     versions: [
+      { version: "0.9", date: "2026-12-15", langs: ["ar"], note: { en: "Arabic: client systems and downtime tolerance, technicians, synced admin accounts, data standards for client data", ar: "أنظمة العملاء وتحمّلها للتوقف، والفنيون، والحسابات الإدارية المتزامنة، ومعايير إدارة البيانات لبيانات العملاء" } },
+      { version: "0.8", date: "2026-12-15", langs: ["en"], note: { en: "Client systems and downtime tolerance, technicians, synced admin accounts, data standards for client data", ar: "الإنجليزية: أنظمة العملاء وتحمّلها للتوقف، والفنيون، والحسابات الإدارية المتزامنة" } },
       { version: "0.8", date: "2026-11-23", langs: ["ar"], note: { en: "Arabic: security baseline as found, with its four root causes", ar: "إضافة خط الأساس الأمني كما وُجد، وأسبابه الجذرية الأربعة" } },
       { version: "0.7", date: "2026-11-23", langs: ["en"], note: { en: "Security baseline as found, with its four root causes", ar: "الإنجليزية: إضافة خط الأساس الأمني وأسبابه الجذرية الأربعة" } },
       { version: "0.7", date: "2026-11-22", langs: ["ar"], note: { en: "Arabic: Category B of NCA private-sector controls (NCNICC-1:2025) as legal floor, ECC as target", ar: "تحديد الفئة (ب) من ضوابط الهيئة لجهات القطاع الخاص حداً أدنى نظامياً، والضوابط الأساسية هدفاً" } },
@@ -47,6 +49,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-AST-001", phase: "identify", format: "xlsx",
     title: { en: "Asset Register", ar: "سجل الأصول" },
     versions: [
+      { version: "0.2", date: "2026-12-15", note: { en: "Restricted used for مقيد, as in NDMO's classification policy; Arabic sheets name clients with Arabic letters", ar: "تسمية «مقيد» بالإنجليزية Restricted كما في سياسة تصنيف البيانات، والعملاء بالحروف العربية" } },
       { version: "0.1", date: "2026-12-15", note: { en: "First register: 37 assets rated for confidentiality, integrity and availability, with classification, criticality and dependencies", ar: "أول سجل: 37 أصلاً مقيَّمة في السرية والسلامة والتوافر، مع التصنيف والأهمية والاعتماديات" } },
     ],
   },
@@ -66,6 +69,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-RR-001", phase: "assess", format: "xlsx",
     title: { en: "Risk Register", ar: "سجل المخاطر" },
     versions: [
+      { version: "0.9", date: "2026-12-15", note: { en: "R-21 shared Wi-Fi added from the asset register; R-18 in treatment", ar: "إضافة الخطر R-21 (الشبكة اللاسلكية المشتركة) من سجل الأصول، والخطر R-18 قيد المعالجة" } },
       { version: "0.8", date: "2026-11-23", note: { en: "Risk owners given as roles, with a responsible unit column", ar: "تحديد مالك الخطر بالدور، وإضافة عمود الوحدة المسؤولة" } },
       { version: "0.7", date: "2026-11-22", note: { en: "NCNICC reference column (Category B) added", ar: "إضافة عمود مرجع ضوابط الهيئة لجهات القطاع الخاص (الفئة ب)" } },
       { version: "0.6", date: "2026-11-15", note: { en: "Supervisory committee named as in ECC-2:2024", ar: "توحيد تسمية اللجنة الإشرافية في النسخة الإنجليزية" } },
@@ -80,6 +84,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-GAP-001", phase: "assess",
     title: { en: "Gap Assessment (ECC-2:2024 and NCNICC-1:2025)", ar: "تقييم الفجوات (الضوابط الأساسية وضوابط القطاع الخاص)" },
     versions: [
+      { version: "0.4", date: "2026-12-15", note: { en: "Backup action adopts the 3-2-1-1-0 standard", ar: "إجراء النسخ الاحتياطي يعتمد قاعدة 3-2-1-1-0" } },
       { version: "0.3", date: "2026-11-23", note: { en: "Ratings based on the security baseline in the company profile; no assumptions left", ar: "بناء التقييمات على خط الأساس الأمني في ملف الشركة، دون افتراضات متبقية" } },
       { version: "0.2", date: "2026-11-23", note: { en: "Owners given as roles, with the responsible unit for each action", ar: "تحديد المالك بالدور مع الوحدة المسؤولة عن كل إجراء" } },
       { version: "0.1", date: "2026-11-23", note: { en: "First assessment of every ECC-2:2024 control and the NCNICC Category B controls: 21% and 26%", ar: "أول تقييم لجميع الضوابط الأساسية وضوابط القطاع الخاص للفئة (ب): ٢١٪ و٢٦٪" } },
@@ -89,6 +94,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-GAP-001 · Annex", fileId: "QIS-GAP-001-Annex", phase: "assess", format: "xlsx",
     title: { en: "Gap Assessment annex: every control rated", ar: "ملحق تقييم الفجوات: تقييم كل ضابط" },
     versions: [
+      { version: "0.4", date: "2026-12-15", note: { en: "Backup action adopts the 3-2-1-1-0 standard", ar: "إجراء النسخ الاحتياطي يعتمد قاعدة 3-2-1-1-0" } },
       { version: "0.3", date: "2026-11-23", note: { en: "Assumptions sheet removed; every basis cites the profile's security baseline", ar: "حذف ورقة الافتراضات، وكل أساس يحيل إلى خط الأساس الأمني في ملف الشركة" } },
       { version: "0.2", date: "2026-11-23", note: { en: "Owner as role, plus a responsible unit column", ar: "المالك بالدور، وإضافة عمود الوحدة المسؤولة" } },
       { version: "0.1", date: "2026-11-23", note: { en: "175 items with basis, gap, action, owner, severity; NCNICC view; 43 assumptions to confirm", ar: "١٧٥ بنداً بالأساس والفجوة والإجراء والمالك والخطورة، وعرض ضوابط القطاع الخاص، و٤٣ افتراضاً للتحقق" } },
@@ -172,6 +178,8 @@ export const documents: CaseDocument[] = [
     id: "QIS-BCP-001", phase: "operate",
     title: { en: "Business Continuity Plan", ar: "خطة استمرارية الأعمال" },
     versions: [
+      { version: "0.7", date: "2026-12-15", langs: ["ar"], note: { en: "Arabic: 3-2-1-1-0 backup standard; zero errors as the restore-test pass mark", ar: "قاعدة 3-2-1-1-0 معياراً للنسخ الاحتياطي، وصفر أخطاء معياراً لنجاح اختبار الاستعادة" } },
+      { version: "0.6", date: "2026-12-15", langs: ["en"], note: { en: "3-2-1-1-0 backup standard; zero errors as the restore-test pass mark", ar: "الإنجليزية: قاعدة 3-2-1-1-0 معياراً للنسخ الاحتياطي" } },
       { version: "0.6", date: "2026-11-22", langs: ["ar"], note: { en: "Arabic: NCNICC-1:2025 backup and restore-test controls cited", ar: "الإشارة إلى ضوابط النسخ الاحتياطي وفحص الاستعادة في ضوابط الهيئة لجهات القطاع الخاص" } },
       { version: "0.5", date: "2026-11-22", langs: ["en"], note: { en: "NCNICC-1:2025 backup and restore-test controls cited", ar: "الإنجليزية: الإشارة إلى ضوابط النسخ الاحتياطي في ضوابط الهيئة لجهات القطاع الخاص" } },
       { version: "0.5", date: "2026-11-15", langs: ["ar"], note: { en: "Arabic: recovery targets provisional until the business impact analysis", ar: "أهداف التعافي مؤقتة حتى يحددها تحليل الأثر على الأعمال" } },
