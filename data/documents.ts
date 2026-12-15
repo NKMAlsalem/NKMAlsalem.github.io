@@ -43,7 +43,13 @@ export const documents: CaseDocument[] = [
       { version: "0.2", date: "2026-11-04", note: { en: "Open items resolved; contractors and the Jeddah office added", ar: "حسم البنود المفتوحة، وإضافة المتعاقدين ومكتب جدة" } },
     ],
   },
-  { id: "QIS-AST-001", phase: "identify", planned: true, versions: [], title: { en: "Asset Inventory", ar: "سجل الأصول" } },
+  {
+    id: "QIS-AST-001", phase: "identify", format: "xlsx",
+    title: { en: "Asset Register", ar: "سجل الأصول" },
+    versions: [
+      { version: "0.1", date: "2026-12-15", note: { en: "First register: 37 assets rated for confidentiality, integrity and availability, with classification, criticality and dependencies", ar: "أول سجل: 37 أصلاً مقيَّمة في السرية والسلامة والتوافر، مع التصنيف والأهمية والاعتماديات" } },
+    ],
+  },
   {
     id: "QIS-RMM-001", phase: "assess",
     title: { en: "Risk Management Methodology", ar: "منهجية إدارة المخاطر" },
