@@ -1,14 +1,15 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useDialog } from "./useDialog";
 
 const STORAGE_KEY = "splash-seen";
 const EMAIL = "NKMAlsalem@gmail.com";
 
 export function Splash() {
   const [visible, setVisible] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
+  const dialog = useDialog(visible, dismiss);
 
   useEffect(() => {
     let seen = false;
@@ -19,18 +20,6 @@ export function Splash() {
     }
     if (!seen) setVisible(true);
   }, []);
-
-  useEffect(() => {
-    if (!visible) return;
-    button.current?.focus();
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && dismiss();
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [visible]);
 
   function dismiss() {
     setVisible(false);
@@ -51,6 +40,7 @@ export function Splash() {
           transition={{ duration: 0.35 }}
         >
           <motion.div
+            ref={dialog}
             role="dialog"
             aria-modal="true"
             aria-labelledby="splash-title-en"
@@ -66,7 +56,7 @@ export function Splash() {
             </div>
 
             <div className="grid gap-6 px-6 py-7 sm:grid-cols-2 sm:gap-8">
-              <div lang="en" dir="ltr" className="grid content-start gap-2.5" style={{ fontFamily: "'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif" }}>
+              <div lang="en" dir="ltr" className="grid content-start gap-2.5" style={{ fontFamily: "'Noto Sans', 'Segoe UI', Arial, sans-serif" }}>
                 <h2 id="splash-title-en" className="text-2xl font-bold leading-tight">This is a portfolio, not a company website.</h2>
                 <p className="text-[15px] text-muted">
                   Made by Naif Alsalem to show his GRC work. Qayrawan Information Systems and its clients are fictional, created for the case study.
@@ -82,7 +72,7 @@ export function Splash() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-4">
               <a href={`mailto:${EMAIL}`} dir="ltr" className="font-mono text-sm text-accent">{EMAIL}</a>
-              <button ref={button} type="button" onClick={dismiss} className="btn btn-primary">
+              <button data-autofocus type="button" onClick={dismiss} className="btn btn-primary">
                 <span>Enter</span>
                 <span className="mx-2 opacity-50" aria-hidden="true">·</span>
                 <span style={{ fontFamily: "'Noto Kufi Arabic', Tahoma, sans-serif" }}>دخول</span>

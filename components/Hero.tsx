@@ -8,7 +8,7 @@ import { Register } from "./Section";
 export function Hero() {
   const { t, lang } = useLanguage();
   const reduce = useReducedMotion();
-  const rise = (delay: number) => (reduce ? {} : { initial: { opacity: 0.001, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] } });
+  const rise = (delay: number) => (reduce ? {} : { initial: { opacity: 0.001, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const } });
 
   const drafted = documents.filter((d) => d.versions.length > 0).length;
   const planned = documents.length - drafted;

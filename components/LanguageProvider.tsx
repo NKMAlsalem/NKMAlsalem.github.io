@@ -15,6 +15,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === "ar" || saved === "en") setLangState(saved);
+      else if (navigator.language.toLowerCase().startsWith("ar")) setLangState("ar");
     } catch {
       /* storage unavailable */
     }

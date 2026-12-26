@@ -117,15 +117,15 @@ const S: Record<keyof typeof sys, { t: Text; lines: Text[]; gaps?: Text[] }> = {
   endpoints: { t: tx("Endpoints", "الأجهزة الطرفية"), lines: [tx("About 300 Windows laptops", "نحو 300 حاسب محمول بنظام Windows")], gaps: [tx("Work email on personal phones", "بريد العمل على هواتف شخصية")] },
   server: { t: tx("Headquarters server room", "غرفة الخوادم في المقر"), lines: [tx("Legacy file server", "خادم ملفات قديم"), tx("Finance and HR system · backup device", "نظام المالية والموارد البشرية · جهاز النسخ")] },
   remote: { t: tx("Client access", "الوصول إلى أنظمة العملاء"), lines: [tx("Remote management tool", "أداة الإدارة عن بُعد"), tx("VPN account per client network", "حساب VPN لكل شبكة عميل")], gaps: [tx("Shared technician accounts", "حسابات مشتركة بين الفنيين")] },
-  devsys: { t: tx("Development", "التطوير"), lines: [tx("Code repositories", "مستودعات الشيفرة"), tx("Build pipeline for Client A's portal", "مسار البناء لبوابة العميل (أ)")] },
-  tools: { t: tx("Security tools", "الأدوات الأمنية"), lines: [tx("Firewalls · antivirus", "جدران حماية · مكافحة فيروسات")], gaps: [tx("No central logging or monitoring", "لا تسجيل ولا مراقبة مركزية"), tx("MFA not on every system", "التحقق المتعدد ليس على كل الأنظمة")] },
+  devsys: { t: tx("Development", "التطوير"), lines: [tx("Code repositories", "مستودعات الشيفرة"), tx("Build pipeline for Clients A, D and F", "مسار البناء للعملاء (أ) و(د) و(و)")] },
+  tools: { t: tx("Security tools", "الأدوات الأمنية"), lines: [tx("Firewalls · antivirus", "جدران حماية · مكافحة فيروسات")], gaps: [tx("No central logging or monitoring", "لا تسجيل ولا مراقبة مركزية"), tx("MFA not on every system", "التحقق متعدد العناصر غير مفروض")] },
 };
 
 const C: Record<string, { label: Text; type: Text; data: Text; tier: Text; lines: ("managed" | "hosting" | "dev")[] }> = {
   A: { label: tx("Client A", "العميل (أ)"), type: tx("Ministry", "وزارة"), data: tx("Citizens' personal data", "بيانات شخصية للمواطنين"), tier: tx("Critical", "حرج"), lines: ["managed", "hosting", "dev"] },
   B: { label: tx("Client B", "العميل (ب)"), type: tx("Regulatory authority", "هيئة تنظيمية"), data: tx("Internal records", "سجلات داخلية"), tier: tx("High", "مرتفع"), lines: ["managed"] },
   C: { label: tx("Client C", "العميل (ج)"), type: tx("Public university", "جامعة حكومية"), data: tx("Student records", "سجلات الطلاب"), tier: tx("High", "مرتفع"), lines: ["managed", "hosting"] },
-  D: { label: tx("Client D", "العميل (د)"), type: tx("Municipality", "بلدية"), data: tx("Applicant and property data", "بيانات المتقدمين والعقارات"), tier: tx("Medium", "متوسط"), lines: ["hosting"] },
+  D: { label: tx("Client D", "العميل (د)"), type: tx("Municipality", "بلدية"), data: tx("Applicant and property data", "بيانات المتقدمين والعقارات"), tier: tx("Medium", "متوسط"), lines: ["hosting", "dev"] },
   E: { label: tx("Client E", "العميل (هـ)"), type: tx("Government agency", "جهة حكومية"), data: tx("Network configurations", "إعدادات الشبكات"), tier: tx("Medium", "متوسط"), lines: ["managed"] },
   F: { label: tx("Client F", "العميل (و)"), type: tx("Small authority", "هيئة صغيرة"), data: tx("Limited internal data", "بيانات داخلية محدودة"), tier: tx("Low", "منخفض"), lines: ["dev"] },
 };

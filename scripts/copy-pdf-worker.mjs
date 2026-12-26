@@ -4,8 +4,8 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const pdfjsDir = path.dirname(require.resolve("pdfjs-dist/package.json", { paths: [require.resolve("react-pdf")] }));
-const source = path.join(pdfjsDir, "build", "pdf.worker.min.js");
-const target = path.join(process.cwd(), "public", "pdf.worker.min.js");
+const source = path.join(pdfjsDir, "build", "pdf.worker.min.mjs");
+const target = path.join(process.cwd(), "public", "pdf.worker.min.mjs");
 
 if (!existsSync(source)) {
   console.error(`PDF worker not found at ${source}`);

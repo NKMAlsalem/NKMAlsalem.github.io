@@ -2,10 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { documents, fileLang, isFinal, phases, versionFile, type CaseDocument, type DocumentVersion } from "@/data/documents";
 import type { Lang } from "@/content/copy";
 import { useLanguage } from "./LanguageProvider";
+import { useDialog } from "./useDialog";
 
 const PdfViewer = dynamic(() => import("./PdfViewer"), { ssr: false });
 const SheetViewer = dynamic(() => import("./SheetViewer"), { ssr: false });
@@ -19,7 +20,9 @@ const kinds: Record<string, { en: string; ar: string }> = {
   RMM: { en: "Methodology", ar: "منهجية" },
   RR: { en: "Register", ar: "سجل" },
   GAP: { en: "Assessment", ar: "تقييم" },
+  BIA: { en: "Analysis", ar: "تحليل" },
   RTP: { en: "Plan", ar: "خطة" },
+  STD: { en: "Standards", ar: "معايير" },
   CHR: { en: "Charter", ar: "ميثاق" },
   POL: { en: "Policy", ar: "سياسة" },
   PRC: { en: "Procedure", ar: "إجراء" },
@@ -28,6 +31,8 @@ const kinds: Record<string, { en: string; ar: string }> = {
   KPI: { en: "Dashboard", ar: "لوحة مؤشرات" },
   HBK: { en: "Handbook", ar: "دليل" },
 };
+/** 0.10 comes after 0.9. */
+const versionOrder = (v: DocumentVersion) => v.version.split(".").reduce((n, x) => n * 1000 + Number(x), 0);
 const kindOf = (doc: CaseDocument) => kinds[doc.id.split("-")[1]];
 
 function Logo({ name, size, className = "" }: { name: "qis-glyph" | "alsalem-glyph"; size: number; className?: string }) {
@@ -48,16 +53,7 @@ export function DocumentRegister() {
   const [opened, setOpened] = useState<Opened | null>(null);
   const available = documents.filter((d) => d.versions.length > 0);
 
-  useEffect(() => {
-    if (!opened) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpened(null);
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [opened]);
+  const dialog = useDialog(opened !== null, () => setOpened(null));
 
   return (
     <>
@@ -83,6 +79,7 @@ export function DocumentRegister() {
             onClick={() => setOpened(null)}
           >
             <motion.div
+              ref={dialog}
               role="dialog"
               aria-modal="true"
               aria-labelledby="viewer-title"
@@ -102,7 +99,7 @@ export function DocumentRegister() {
                 </div>
                 <div className="flex gap-2">
                   <a className="btn-sm no-underline" href={versionFile(opened.doc, opened.version, lang)} download>{opened.doc.format === "xlsx" ? t.docs.downloadXlsx : t.docs.downloadPdf}</a>
-                  <button type="button" className="btn-sm solid" onClick={() => setOpened(null)}>{t.docs.close}</button>
+                  <button type="button" data-autofocus className="btn-sm solid" onClick={() => setOpened(null)}>{t.docs.close}</button>
                 </div>
               </div>
               {opened.doc.format === "xlsx" ? (
@@ -162,7 +159,8 @@ function DocumentCard({ doc, onOpen }: { doc: CaseDocument; onOpen: (v: Document
   const inLang = doc.versions.filter((v) => (v.langs ?? ["ar", "en"]).includes(lang));
   const shown = inLang.length ? inLang : doc.versions;
   const latest = shown[0];
-  const newerElsewhere = latest && doc.versions[0] !== latest ? doc.versions[0] : undefined;
+  // Before December 2026 the two languages of one issue could carry different numbers, so a higher number alone is not newer.
+  const newerElsewhere = latest && doc.versions[0].date > latest.date && versionOrder(doc.versions[0]) > versionOrder(latest) ? doc.versions[0] : undefined;
   const kind = kindOf(doc);
   const author = doc.id.startsWith("NAS-");
 
@@ -174,7 +172,7 @@ function DocumentCard({ doc, onOpen }: { doc: CaseDocument; onOpen: (v: Document
           <span className="rounded bg-sunken px-2 py-0.5 font-label text-xs text-muted">{t.docs.planned}</span>
           <span className="ms-auto text-[13px] text-muted">{t.docs.phases[doc.phase]}</span>
         </div>
-        <h5 className="font-display text-lg font-semibold leading-snug text-muted">{doc.title[lang]}</h5>
+        <h4 className="font-display text-lg font-semibold leading-snug text-muted">{doc.title[lang]}</h4>
         <span className="font-mono text-[13px] text-muted" dir="ltr">{doc.id}</span>
       </article>
     );
@@ -190,7 +188,7 @@ function DocumentCard({ doc, onOpen }: { doc: CaseDocument; onOpen: (v: Document
         <span className="ms-auto text-[13px] text-muted">{t.docs.phases[doc.phase]}</span>
       </div>
       <div className="grid gap-0.5">
-        <h5 className="font-display text-lg font-semibold leading-snug text-ink">{doc.title[lang]}</h5>
+        <h4 className="font-display text-lg font-semibold leading-snug text-ink">{doc.title[lang]}</h4>
         <span className="text-sm text-muted" lang={other}>{doc.title[other]}</span>
       </div>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[13px] text-muted">
@@ -227,7 +225,7 @@ function DocumentCard({ doc, onOpen }: { doc: CaseDocument; onOpen: (v: Document
                 transition={{ duration: 0.15, ease: "easeOut" }}
               >
                 {shown.map((v, i) => (
-                  <li key={v.version} className={i === 0 ? "current" : ""}>
+                  <li key={`${v.version}-${v.date}`} className={i === 0 ? "current" : ""}>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-mono text-[13px] font-medium text-ink" dir="ltr">v{v.version}</span>
                       {i === 0 && <span className="rounded bg-accent-soft px-1.5 py-0.5 font-label text-xs font-semibold text-accent">{t.docs.current}</span>}

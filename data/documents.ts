@@ -31,6 +31,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-PRF-001", phase: "context",
     title: { en: "Company Profile and Program Scope", ar: "ملف الشركة ونطاق البرنامج" },
     versions: [
+      { version: "0.10", date: "2026-12-27", note: { en: "Services and systems corrected (Client D maintained, Client C hosted only); NCA's penalties table added", ar: "تصحيح الخدمات والأنظمة (صيانة نظام العميل د، واستضافة نظام العميل ج فقط)، وإضافة جدول عقوبات الهيئة" } },
       { version: "0.9", date: "2026-12-15", langs: ["ar"], note: { en: "Arabic: client systems and downtime tolerance, technicians, synced admin accounts, data standards for client data", ar: "أنظمة العملاء وتحمّلها للتوقف، والفنيون، والحسابات الإدارية المتزامنة، ومعايير إدارة البيانات لبيانات العملاء" } },
       { version: "0.8", date: "2026-12-15", langs: ["en"], note: { en: "Client systems and downtime tolerance, technicians, synced admin accounts, data standards for client data", ar: "الإنجليزية: أنظمة العملاء وتحمّلها للتوقف، والفنيون، والحسابات الإدارية المتزامنة" } },
       { version: "0.8", date: "2026-11-23", langs: ["ar"], note: { en: "Arabic: security baseline as found, with its four root causes", ar: "إضافة خط الأساس الأمني كما وُجد، وأسبابه الجذرية الأربعة" } },
@@ -49,6 +50,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-AST-001", phase: "identify", format: "xlsx",
     title: { en: "Asset Register", ar: "سجل الأصول" },
     versions: [
+      { version: "0.3", date: "2026-12-27", note: { en: "User count, repositories and the Wi-Fi risk link corrected; no rating changed", ar: "تصحيح عدد المستخدمين ونطاق المستودعات وربط خطر الشبكة اللاسلكية، دون تغيير أي تقييم" } },
       { version: "0.2", date: "2026-12-15", note: { en: "Restricted used for مقيد, as in NDMO's classification policy; Arabic sheets name clients with Arabic letters", ar: "تسمية «مقيد» بالإنجليزية Restricted كما في سياسة تصنيف البيانات، والعملاء بالحروف العربية" } },
       { version: "0.1", date: "2026-12-15", note: { en: "First register: 37 assets rated for confidentiality, integrity and availability, with classification, criticality and dependencies", ar: "أول سجل: 37 أصلاً مقيَّمة في السرية والسلامة والتوافر، مع التصنيف والأهمية والاعتماديات" } },
     ],
@@ -69,6 +71,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-RR-001", phase: "assess", format: "xlsx",
     title: { en: "Risk Register", ar: "سجل المخاطر" },
     versions: [
+      { version: "0.10", date: "2026-12-27", note: { en: "R-10 uses the 3-2-1-1-0 backup standard; R-13 and R-14 cover Client D; no score changed", ar: "اعتماد قاعدة 3-2-1-1-0 في R-10، وشمول العميل (د) في R-13 وR-14، دون تغيير أي درجة" } },
       { version: "0.9", date: "2026-12-15", note: { en: "R-21 shared Wi-Fi added from the asset register; R-18 in treatment", ar: "إضافة الخطر R-21 (الشبكة اللاسلكية المشتركة) من سجل الأصول، والخطر R-18 قيد المعالجة" } },
       { version: "0.8", date: "2026-11-23", note: { en: "Risk owners given as roles, with a responsible unit column", ar: "تحديد مالك الخطر بالدور، وإضافة عمود الوحدة المسؤولة" } },
       { version: "0.7", date: "2026-11-22", note: { en: "NCNICC reference column (Category B) added", ar: "إضافة عمود مرجع ضوابط الهيئة لجهات القطاع الخاص (الفئة ب)" } },
@@ -84,20 +87,22 @@ export const documents: CaseDocument[] = [
     id: "QIS-GAP-001", phase: "assess",
     title: { en: "Gap Assessment (ECC-2:2024 and NCNICC-1:2025)", ar: "تقييم الفجوات (الضوابط الأساسية وضوابط القطاع الخاص)" },
     versions: [
+      { version: "0.5", date: "2026-12-27", note: { en: "Action for 2.15.3.5 corrected, evidence date stated, map and figures updated; no rating changed", ar: "تصحيح إجراء الضابط 2-15-3-5، وبيان تاريخ الأدلة، وتحديث الخريطة والأشكال، دون تغيير أي تقييم" } },
       { version: "0.4", date: "2026-12-15", note: { en: "Backup action adopts the 3-2-1-1-0 standard", ar: "إجراء النسخ الاحتياطي يعتمد قاعدة 3-2-1-1-0" } },
       { version: "0.3", date: "2026-11-23", note: { en: "Ratings based on the security baseline in the company profile; no assumptions left", ar: "بناء التقييمات على خط الأساس الأمني في ملف الشركة، دون افتراضات متبقية" } },
       { version: "0.2", date: "2026-11-23", note: { en: "Owners given as roles, with the responsible unit for each action", ar: "تحديد المالك بالدور مع الوحدة المسؤولة عن كل إجراء" } },
-      { version: "0.1", date: "2026-11-23", note: { en: "First assessment of every ECC-2:2024 control and the NCNICC Category B controls: 21% and 26%", ar: "أول تقييم لجميع الضوابط الأساسية وضوابط القطاع الخاص للفئة (ب): ٢١٪ و٢٦٪" } },
+      { version: "0.1", date: "2026-11-23", note: { en: "First assessment of every ECC-2:2024 control and the NCNICC Category B controls: 21% and 26%", ar: "أول تقييم لجميع الضوابط الأساسية وضوابط القطاع الخاص للفئة (ب): 21% و26%" } },
     ],
   },
   {
     id: "QIS-GAP-001 · Annex", fileId: "QIS-GAP-001-Annex", phase: "assess", format: "xlsx",
     title: { en: "Gap Assessment annex: every control rated", ar: "ملحق تقييم الفجوات: تقييم كل ضابط" },
     versions: [
+      { version: "0.5", date: "2026-12-27", note: { en: "Action for 2.15.3.5 corrected; no rating changed", ar: "تصحيح إجراء الضابط 2-15-3-5، دون تغيير أي تقييم" } },
       { version: "0.4", date: "2026-12-15", note: { en: "Backup action adopts the 3-2-1-1-0 standard", ar: "إجراء النسخ الاحتياطي يعتمد قاعدة 3-2-1-1-0" } },
       { version: "0.3", date: "2026-11-23", note: { en: "Assumptions sheet removed; every basis cites the profile's security baseline", ar: "حذف ورقة الافتراضات، وكل أساس يحيل إلى خط الأساس الأمني في ملف الشركة" } },
       { version: "0.2", date: "2026-11-23", note: { en: "Owner as role, plus a responsible unit column", ar: "المالك بالدور، وإضافة عمود الوحدة المسؤولة" } },
-      { version: "0.1", date: "2026-11-23", note: { en: "175 items with basis, gap, action, owner, severity; NCNICC view; 43 assumptions to confirm", ar: "١٧٥ بنداً بالأساس والفجوة والإجراء والمالك والخطورة، وعرض ضوابط القطاع الخاص، و٤٣ افتراضاً للتحقق" } },
+      { version: "0.1", date: "2026-11-23", note: { en: "175 items with basis, gap, action, owner, severity; NCNICC view; 43 assumptions to confirm", ar: "175 بنداً بالأساس والفجوة والإجراء والمالك والخطورة، وعرض ضوابط القطاع الخاص، و43 افتراضاً للتحقق" } },
     ],
   },
   { id: "QIS-RTP-001", phase: "treat", planned: true, versions: [], title: { en: "Risk Treatment Plan", ar: "خطة معالجة المخاطر" } },
@@ -106,9 +111,10 @@ export const documents: CaseDocument[] = [
     id: "QIS-CHR-001", phase: "govern",
     title: { en: "Cybersecurity Charter and Structure", ar: "ميثاق الأمن السيبراني وهيكله التنظيمي" },
     versions: [
+      { version: "0.7", date: "2026-12-27", langs: ["en"], note: { en: "Organization charts redrawn; committee named 'supervisory' in the chart", ar: "الإنجليزية: إعادة رسم الهيكلين التنظيميين" } },
       { version: "0.7", date: "2026-11-23", langs: ["ar"], note: { en: "Arabic: ECC subdomain numbers checked against the official text", ar: "مطابقة أرقام المكوّنات الفرعية مع النص الرسمي" } },
       { version: "0.6", date: "2026-11-23", langs: ["en"], note: { en: "ECC subdomain numbers checked against the official text", ar: "الإنجليزية: مطابقة أرقام المكوّنات الفرعية مع النص الرسمي" } },
-      { version: "0.6", date: "2026-11-22", langs: ["ar"], note: { en: "Arabic: NCNICC-1:2025 control 1-1-1 cited", ar: "الإشارة إلى الضابط ١-١-١ من ضوابط الهيئة لجهات القطاع الخاص" } },
+      { version: "0.6", date: "2026-11-22", langs: ["ar"], note: { en: "Arabic: NCNICC-1:2025 control 1-1-1 cited", ar: "الإشارة إلى الضابط 1-1-1 من ضوابط الهيئة لجهات القطاع الخاص" } },
       { version: "0.5", date: "2026-11-22", langs: ["en"], note: { en: "NCNICC-1:2025 control 1-1-1 cited", ar: "الإنجليزية: الإشارة إلى ضوابط الهيئة لجهات القطاع الخاص" } },
       { version: "0.5", date: "2026-11-15", langs: ["ar"], note: { en: "Arabic: conflict-of-interest rule; document-prefixed indicator codes", ar: "قاعدة تعارض المصالح لأعضاء اللجنة، وإضافة رمز الوثيقة إلى رموز المؤشرات" } },
       { version: "0.4", date: "2026-11-15", note: { en: "Conflict-of-interest rule for committee members; indicator codes prefixed with the document", ar: "اعتماد الأرقام الهندية وترتيب أرقام الضوابط المتبع لدى الهيئة" } },
@@ -119,8 +125,9 @@ export const documents: CaseDocument[] = [
     id: "QIS-POL-001", phase: "govern",
     title: { en: "Data Protection Policy", ar: "سياسة حماية البيانات" },
     versions: [
-      { version: "0.7", date: "2026-11-23", note: { en: "Clause 9.3.1 corrected: SDAIA notice applies to breaches that may cause harm", ar: "تصحيح البند ٩.٣.١: يقتصر إبلاغ سدايا على التسرب الذي من شأنه الإضرار" } },
-      { version: "0.6", date: "2026-11-22", note: { en: "NCNICC-1:2025 controls added under 2-7 and 2-8 with Category B status", ar: "إضافة ضوابط الهيئة لجهات القطاع الخاص تحت ٢-٧ و٢-٨ مع حالتها للفئة (ب)" } },
+      { version: "0.8", date: "2026-12-27", note: { en: "24-hour notice counted from the breach declaration, as in the response plan", ar: "احتساب مهلة 24 ساعة من إعلان التسرب كما في خطة الاستجابة" } },
+      { version: "0.7", date: "2026-11-23", note: { en: "Clause 9.3.1 corrected: SDAIA notice applies to breaches that may cause harm", ar: "تصحيح البند 9.3.1: يقتصر إبلاغ سدايا على التسرب الذي من شأنه الإضرار" } },
+      { version: "0.6", date: "2026-11-22", note: { en: "NCNICC-1:2025 controls added under 2-7 and 2-8 with Category B status", ar: "إضافة ضوابط الهيئة لجهات القطاع الخاص تحت 2-7 و2-8 مع حالتها للفئة (ب)" } },
       { version: "0.5", date: "2026-11-15", note: { en: "Indicator codes prefixed with the document; dashboard named as where they are measured", ar: "إضافة رمز الوثيقة إلى رموز المؤشرات، وتحديد لوحة المؤشرات موضعاً لقياسها" } },
       { version: "0.4", date: "2026-11-11", note: { en: "Section 8 quoted word for word from NCA's official ECC-2:2024 text; Arabic uses Arabic-Indic numerals", ar: "نقل نصوص الضوابط في القسم 8 حرفياً من النص الرسمي للهيئة، واعتماد الأرقام الهندية في النسخة العربية" } },
       { version: "0.3", date: "2026-11-10", note: { en: "Section 8 matched to the official ECC-2:2024 text", ar: "مطابقة القسم 8 مع النص الرسمي للضوابط الأساسية ECC-2:2024" } },
@@ -131,8 +138,9 @@ export const documents: CaseDocument[] = [
     id: "QIS-PRC-001", phase: "govern",
     title: { en: "Data Protection Procedure", ar: "إجراءات حماية البيانات" },
     versions: [
-      { version: "0.6", date: "2026-11-23", note: { en: "Reference updated to policy version 0.7", ar: "تحديث الإحالة إلى الإصدار ٠٫٧ من السياسة" } },
-      { version: "0.5", date: "2026-11-22", note: { en: "Reference updated to policy version 0.6", ar: "تحديث الإحالة إلى الإصدار ٠٫٦ من السياسة" } },
+      { version: "0.7", date: "2026-12-27", note: { en: "Indicator codes unique to the document; policy reference updated to 0.8", ar: "رموز مؤشرات خاصة بالوثيقة، وتحديث الإحالة إلى الإصدار 0.8 من السياسة" } },
+      { version: "0.6", date: "2026-11-23", note: { en: "Reference updated to policy version 0.7", ar: "تحديث الإحالة إلى الإصدار 0.7 من السياسة" } },
+      { version: "0.5", date: "2026-11-22", note: { en: "Reference updated to policy version 0.6", ar: "تحديث الإحالة إلى الإصدار 0.6 من السياسة" } },
       { version: "0.4", date: "2026-11-15", note: { en: "Reference to policy v0.5; supervisory committee named as in ECC-2:2024", ar: "تحديث الإحالة إلى الإصدار 0.5 من السياسة" } },
       { version: "0.3", date: "2026-11-11", note: { en: "Reference to policy v0.4; Arabic uses Arabic-Indic numerals and NCA control-number order", ar: "تحديث الإحالة إلى الإصدار 0.4 من السياسة، واعتماد الأرقام الهندية في النسخة العربية" } },
       { version: "0.2", date: "2026-11-10", note: { en: "References updated to the ECC-2:2024 numbering", ar: "تحديث الإحالات وفق ترقيم الإصدار 2024 من الضوابط الأساسية" } },
@@ -143,6 +151,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-POL-002", phase: "govern",
     title: { en: "AI Usage Policy", ar: "سياسة استخدام الذكاء الاصطناعي" },
     versions: [
+      { version: "0.8", date: "2026-12-27", note: { en: "Names in section 8 match NCA's English draft; status of the draft guidelines rechecked", ar: "توحيد المصطلحات مع الضوابط الأساسية، وتحديث حالة مشروع الإرشادات" } },
       { version: "0.7", date: "2026-11-15", langs: ["ar"], note: { en: "Arabic: document-prefixed indicator codes", ar: "إضافة رمز الوثيقة إلى رموز المؤشرات، وتحديد لوحة المؤشرات موضعاً لقياسها" } },
       { version: "0.6", date: "2026-11-15", note: { en: "Indicator codes prefixed with the document; dashboard named as where they are measured", ar: "اعتماد الأرقام الهندية وترتيب أرقام الضوابط المتبع لدى الهيئة" } },
       { version: "0.5", date: "2026-11-10", note: { en: "Change-log fix, centred classification badge, new company name", ar: "تصحيح سجل التعديلات، وتوسيط شارة التصنيف، واعتماد اسم الشركة الجديد" } },
@@ -155,6 +164,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-PRC-002", phase: "govern",
     title: { en: "AI Usage Procedure", ar: "إجراءات استخدام الذكاء الاصطناعي" },
     versions: [
+      { version: "0.6", date: "2026-12-27", note: { en: "Indicator codes unique to the document; policy reference updated to 0.8", ar: "رموز مؤشرات خاصة بالوثيقة، وتحديث الإحالة إلى الإصدار 0.8 من السياسة" } },
       { version: "0.5", date: "2026-11-15", langs: ["ar"], note: { en: "Arabic: reference to policy v0.7", ar: "تحديث الإحالة إلى الإصدار 0.7 من السياسة" } },
       { version: "0.4", date: "2026-11-15", note: { en: "Reference to policy v0.6; supervisory committee named as in ECC-2:2024", ar: "اعتماد الأرقام الهندية وترتيب أرقام الضوابط المتبع لدى الهيئة" } },
       { version: "0.3", date: "2026-11-10", note: { en: "Centred classification badge and new company name", ar: "توسيط شارة التصنيف واعتماد اسم الشركة الجديد" } },
@@ -166,8 +176,9 @@ export const documents: CaseDocument[] = [
     id: "QIS-IRP-001", phase: "operate",
     title: { en: "Incident Response Plan", ar: "خطة الاستجابة للحوادث السيبرانية" },
     versions: [
+      { version: "0.8", date: "2026-12-27", note: { en: "NCA notified immediately, after its penalties table of October 2026; tools not yet in place stated", ar: "إبلاغ الهيئة فوراً بعد جدول عقوباتها في أكتوبر 2026، وبيان الأدوات التي لم تُطبَّق بعد" } },
       { version: "0.7", date: "2026-11-23", note: { en: "NCA reporting duty matched with ECC 2.13.3.3–4; NCA incident email added as a channel", ar: "مطابقة واجب إبلاغ الهيئة مع الضوابط الأساسية، وإضافة بريد الهيئة للإبلاغ قناةً" } },
-      { version: "0.6", date: "2026-11-22", note: { en: "NCA notification now QIS’s own duty under NCNICC-1:2025 (2.13.1.2)", ar: "إبلاغ الهيئة واجب على الشركة نفسها وفق ضوابط الهيئة لجهات القطاع الخاص (٢-١٣-١-٢)" } },
+      { version: "0.6", date: "2026-11-22", note: { en: "NCA notification now QIS’s own duty under NCNICC-1:2025 (2.13.1.2)", ar: "إبلاغ الهيئة واجب على الشركة نفسها وفق ضوابط الهيئة لجهات القطاع الخاص (2-13-1-2)" } },
       { version: "0.5", date: "2026-11-15", note: { en: "Breach declaration: decided within 2 hours, and the 24-hour notice runs from it", ar: "إعلان الخرق: يُبتّ فيه خلال ساعتين، وتُحتسب مهلة الـ 24 ساعة من وقته" } },
       { version: "0.4", date: "2026-11-11", note: { en: "English: appendices start on their own pages. Arabic: Arabic-Indic numerals and NCA control-number order", ar: "الإنجليزية: كل ملحق يبدأ في صفحة مستقلة. العربية: الأرقام الهندية وترتيب أرقام الضوابط المتبع لدى الهيئة" } },
       { version: "0.3", date: "2026-11-10", note: { en: "New visual identity, classification and sharing markings", ar: "الهوية البصرية الجديدة، ووسوم التصنيف وإشارة المشاركة" } },
@@ -178,6 +189,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-BCP-001", phase: "operate",
     title: { en: "Business Continuity Plan", ar: "خطة استمرارية الأعمال" },
     versions: [
+      { version: "0.8", date: "2026-12-27", note: { en: "Measures not yet in place stated; Client D's system and MTPD named", ar: "بيان ما لم يُطبَّق بعد من الإجراءات، وتسمية حد التوقف MTPD" } },
       { version: "0.7", date: "2026-12-15", langs: ["ar"], note: { en: "Arabic: 3-2-1-1-0 backup standard; zero errors as the restore-test pass mark", ar: "قاعدة 3-2-1-1-0 معياراً للنسخ الاحتياطي، وصفر أخطاء معياراً لنجاح اختبار الاستعادة" } },
       { version: "0.6", date: "2026-12-15", langs: ["en"], note: { en: "3-2-1-1-0 backup standard; zero errors as the restore-test pass mark", ar: "الإنجليزية: قاعدة 3-2-1-1-0 معياراً للنسخ الاحتياطي" } },
       { version: "0.6", date: "2026-11-22", langs: ["ar"], note: { en: "Arabic: NCNICC-1:2025 backup and restore-test controls cited", ar: "الإشارة إلى ضوابط النسخ الاحتياطي وفحص الاستعادة في ضوابط الهيئة لجهات القطاع الخاص" } },
@@ -191,6 +203,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-KPI-001", phase: "operate", format: "xlsx",
     title: { en: "KPI and KRI Dashboard", ar: "لوحة مؤشرات الأداء والمخاطر" },
     versions: [
+      { version: "0.8", date: "2026-12-27", note: { en: "Arabic terms matched with ECC-2:2024 and the procedures", ar: "توحيد المصطلحات العربية مع الضوابط الأساسية ووثائق الإجراءات" } },
       { version: "0.7", date: "2026-11-15", note: { en: "Indicator codes prefixed PRG- to stay unique across the program", ar: "إضافة البادئة PRG- إلى رموز المؤشرات" } },
       { version: "0.6", date: "2026-11-14", note: { en: "Arabic read-me sheet added", ar: "إضافة ورقة «اقرأني» بالعربية" } },
       { version: "0.5", date: "2026-11-14", note: { en: "Arabic trends sheet reads right to left", ar: "ورقة الاتجاهات العربية من اليمين إلى اليسار" } },
@@ -203,11 +216,8 @@ export const documents: CaseDocument[] = [
     id: "NAS-HBK-001", phase: "method",
     title: { en: "GRC Methodology Handbook", ar: "دليل منهجيات الحوكمة والمخاطر والالتزام" },
     versions: [
-      { version: "0.6", date: "2026-12-02", langs: ["ar"], note: { en: "Arabic: methodology chapters only; case-study briefing moved out", ar: "فصول المنهجيات وحدها، ونقل إحاطة دراسة الحالة إلى خارج الدليل" } },
-      { version: "0.5", date: "2026-12-02", langs: ["en"], note: { en: "Methodology chapters only; case-study briefing moved out", ar: "الإنجليزية: فصول المنهجيات وحدها" } },
-      { version: "0.4", date: "2026-11-22", langs: ["ar"], note: { en: "Arabic: NCNICC added to frameworks risks map to", ar: "إضافة ضوابط الهيئة لجهات القطاع الخاص إلى الأطر التي تُربط بها المخاطر" } },
-      { version: "0.3", date: "2026-11-22", langs: ["en"], note: { en: "NCNICC added to frameworks risks map to", ar: "الإنجليزية: إضافة ضوابط الهيئة لجهات القطاع الخاص" } },
-      { version: "0.3", date: "2026-11-11", langs: ["ar"], note: { en: "Arabic: Arabic-Indic numerals and NCA control-number order", ar: "اعتماد الأرقام الهندية وترتيب أرقام الضوابط المتبع لدى الهيئة" } },{ version: "0.2", date: "2026-11-10", note: { en: "New visual identity, classification and sharing markings", ar: "الهوية البصرية الجديدة، ووسوم التصنيف وإشارة المشاركة" } }, { version: "0.1", date: "2026-11-07", note: { en: "First draft: seven chapters written, three outlined", ar: "المسودة الأولى: سبعة فصول مكتوبة وثلاثة هياكل" } }],
+      { version: "0.7", date: "2026-12-27", note: { en: "Examples matched with the current registers and policies; replaces the earlier drafts, which are withdrawn", ar: "مطابقة الأمثلة مع السجلات والسياسات الحالية، ويحل محل المسودات السابقة التي سُحبت" } },
+    ],
   },
 ];
 

@@ -1,5 +1,5 @@
 // Generated from the QIS-GAP-001 assessment model (_build_tools/gap). Do not edit by hand.
-export const GAP_VERSION = "0.1";
+export const GAP_VERSION = "0.5";
 export const GAP_TOTAL = {"ecc": 21, "nc": 26, "items": 175} as const;
 export const GAP: Record<string, { score: number | null; c: number; p: number; n: number; na: number; en: string; ar: string }> = {
  "1-1": {
@@ -75,7 +75,7 @@ export const GAP: Record<string, { score: number | null; c: number; p: number; n
   "ar": "المراجعة والتدقيق الدوري للأمن السيبراني"
  },
  "1-9": {
-  "score": 12,
+  "score": 13,
   "c": 0,
   "p": 2,
   "n": 6,
@@ -102,7 +102,7 @@ export const GAP: Record<string, { score: number | null; c: number; p: number; n
   "ar": "إدارة الأصول"
  },
  "2-2": {
-  "score": 12,
+  "score": 13,
   "c": 0,
   "p": 2,
   "n": 6,
@@ -192,7 +192,7 @@ export const GAP: Record<string, { score: number | null; c: number; p: number; n
   "ar": "اختبار الاختراق"
  },
  "2-12": {
-  "score": 12,
+  "score": 13,
   "c": 0,
   "p": 2,
   "n": 6,
