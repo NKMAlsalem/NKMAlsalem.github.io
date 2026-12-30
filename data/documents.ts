@@ -218,6 +218,7 @@ export const documents: CaseDocument[] = [
     id: "NAS-HBK-001", phase: "method",
     title: { en: "GRC Methodology Handbook", ar: "دليل منهجيات الحوكمة والمخاطر والالتزام" },
     versions: [
+      { version: "0.8", date: "2026-12-30", note: { en: "Reasoning behind the likelihood scale added; new chapter on building and rating an asset register", ar: "إضافة أسباب مقياس الاحتمالية، وفصل جديد عن بناء سجل الأصول وتقييمها" } },
       { version: "0.7", date: "2026-12-27", note: { en: "Examples matched with the current registers and policies; replaces the earlier drafts, which are withdrawn", ar: "مطابقة الأمثلة مع السجلات والسياسات الحالية، ويحل محل المسودات السابقة التي سُحبت" } },
     ],
   },
