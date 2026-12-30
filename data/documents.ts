@@ -59,6 +59,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-RMM-001", phase: "assess",
     title: { en: "Risk Management Methodology", ar: "منهجية إدارة المخاطر" },
     versions: [
+      { version: "0.8", date: "2026-12-30", note: { en: "Likelihood scale corrected, five-year likelihood added, and a rule for reporting to executives; no score changed", ar: "تصحيح مقياس الاحتمالية وإضافة الاحتمال خلال خمس سنوات، وقاعدة لعرضها على الإدارة التنفيذية، دون تغيير أي درجة" } },
       { version: "0.7", date: "2026-11-22", langs: ["ar"], note: { en: "Arabic: NCNICC-1:2025 added to references", ar: "إضافة ضوابط الهيئة لجهات القطاع الخاص إلى المراجع" } },
       { version: "0.6", date: "2026-11-22", langs: ["en"], note: { en: "NCNICC-1:2025 added to references", ar: "الإنجليزية: إضافة ضوابط الهيئة لجهات القطاع الخاص إلى المراجع" } },
       { version: "0.6", date: "2026-11-15", langs: ["ar"], note: { en: "Arabic: risk appetite set on the score scale", ar: "تحديد قابلية تحمّل المخاطر على مقياس الدرجة، مع مؤشرات المخاطر إنذاراً مبكراً" } },
@@ -87,6 +88,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-GAP-001", phase: "assess",
     title: { en: "Gap Assessment (ECC-2:2024 and NCNICC-1:2025)", ar: "تقييم الفجوات (الضوابط الأساسية وضوابط القطاع الخاص)" },
     versions: [
+      { version: "0.6", date: "2026-12-30", langs: ["ar"], note: { en: "Arabic: five numbers rewritten in Arabic-Indic digits; no rating changed", ar: "كتابة خمسة أرقام بالأرقام الهندية، دون تغيير أي تقييم" } },
       { version: "0.5", date: "2026-12-27", note: { en: "Action for 2.15.3.5 corrected, evidence date stated, map and figures updated; no rating changed", ar: "تصحيح إجراء الضابط 2-15-3-5، وبيان تاريخ الأدلة، وتحديث الخريطة والأشكال، دون تغيير أي تقييم" } },
       { version: "0.4", date: "2026-12-15", note: { en: "Backup action adopts the 3-2-1-1-0 standard", ar: "إجراء النسخ الاحتياطي يعتمد قاعدة 3-2-1-1-0" } },
       { version: "0.3", date: "2026-11-23", note: { en: "Ratings based on the security baseline in the company profile; no assumptions left", ar: "بناء التقييمات على خط الأساس الأمني في ملف الشركة، دون افتراضات متبقية" } },
