@@ -72,6 +72,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-RR-001", phase: "assess", format: "xlsx",
     title: { en: "Risk Register", ar: "سجل المخاطر" },
     versions: [
+      { version: "0.12", date: "2026-12-30", note: { en: "R-01 dates split, with the CEO's temporary acceptance recorded; no score changed", ar: "تقسيم مواعيد R-01 وتسجيل القبول المؤقت من الرئيس التنفيذي، دون تغيير أي درجة" } },
       { version: "0.11", date: "2026-12-30", note: { en: "R-01 treatment strengthened: residual score 5, within the client data limit of 7", ar: "تقوية معالجة R-01: الدرجة المتبقية 5، ضمن حد بيانات العملاء وهو 7" } },
       { version: "0.10", date: "2026-12-27", note: { en: "R-10 uses the 3-2-1-1-0 backup standard; R-13 and R-14 cover Client D; no score changed", ar: "اعتماد قاعدة 3-2-1-1-0 في R-10، وشمول العميل (د) في R-13 وR-14، دون تغيير أي درجة" } },
       { version: "0.9", date: "2026-12-15", note: { en: "R-21 shared Wi-Fi added from the asset register; R-18 in treatment", ar: "إضافة الخطر R-21 (الشبكة اللاسلكية المشتركة) من سجل الأصول، والخطر R-18 قيد المعالجة" } },
