@@ -72,6 +72,7 @@ export const documents: CaseDocument[] = [
     id: "QIS-RR-001", phase: "assess", format: "xlsx",
     title: { en: "Risk Register", ar: "سجل المخاطر" },
     versions: [
+      { version: "0.11", date: "2026-12-30", note: { en: "R-01 treatment strengthened: residual score 5, within the client data limit of 7", ar: "تقوية معالجة R-01: الدرجة المتبقية 5، ضمن حد بيانات العملاء وهو 7" } },
       { version: "0.10", date: "2026-12-27", note: { en: "R-10 uses the 3-2-1-1-0 backup standard; R-13 and R-14 cover Client D; no score changed", ar: "اعتماد قاعدة 3-2-1-1-0 في R-10، وشمول العميل (د) في R-13 وR-14، دون تغيير أي درجة" } },
       { version: "0.9", date: "2026-12-15", note: { en: "R-21 shared Wi-Fi added from the asset register; R-18 in treatment", ar: "إضافة الخطر R-21 (الشبكة اللاسلكية المشتركة) من سجل الأصول، والخطر R-18 قيد المعالجة" } },
       { version: "0.8", date: "2026-11-23", note: { en: "Risk owners given as roles, with a responsible unit column", ar: "تحديد مالك الخطر بالدور، وإضافة عمود الوحدة المسؤولة" } },
@@ -218,6 +219,7 @@ export const documents: CaseDocument[] = [
     id: "NAS-HBK-001", phase: "method",
     title: { en: "GRC Methodology Handbook", ar: "دليل منهجيات الحوكمة والمخاطر والالتزام" },
     versions: [
+      { version: "0.9", date: "2026-12-30", note: { en: "Rule and example for a residual score above the appetite limit", ar: "قاعدة الدرجة المتبقية فوق حد القابلية ومثالها" } },
       { version: "0.8", date: "2026-12-30", note: { en: "Reasoning behind the likelihood scale added; new chapter on building and rating an asset register", ar: "إضافة أسباب مقياس الاحتمالية، وفصل جديد عن بناء سجل الأصول وتقييمها" } },
       { version: "0.7", date: "2026-12-27", note: { en: "Examples matched with the current registers and policies; replaces the earlier drafts, which are withdrawn", ar: "مطابقة الأمثلة مع السجلات والسياسات الحالية، ويحل محل المسودات السابقة التي سُحبت" } },
     ],
