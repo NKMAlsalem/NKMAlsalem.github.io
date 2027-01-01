@@ -122,7 +122,7 @@ const en = {
     copy: "Copy",
     copied: "Copied",
   },
-  footer: "© 2026 Naif Alsalem",
+  footer: "© 2026–2027 Naif Alsalem",
   footerSource: "Site source",
 };
 
@@ -250,7 +250,7 @@ const ar: Copy = {
     copy: "نسخ",
     copied: "نُسخ",
   },
-  footer: "© 2026 نايف السالم",
+  footer: "© 2026–2027 نايف السالم",
   footerSource: "شيفرة الموقع",
 };
 
